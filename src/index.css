@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    @apply bg-slate-50 dark:bg-[#0b0f19] text-slate-700 dark:text-slate-200;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 dark:bg-slate-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-300 dark:bg-slate-600;
+  }
+
+  /* Select option dark fix */
+  option { @apply bg-white dark:bg-[#1c2230] text-slate-800 dark:text-slate-100; }
+}
+
+@layer components {
+  /* ── Cards ── */
+  .card {
+    @apply bg-white dark:bg-[#1c2230]
+           border border-gray-100 dark:border-slate-800
+           rounded-2xl shadow-sm;
+  }
+  .card-flat {
+    @apply bg-white dark:bg-[#1c2230]
+           border border-gray-100 dark:border-slate-800
+           rounded-xl;
+  }
+  .card-inset {
+    @apply bg-slate-50 dark:bg-slate-800/40
+           border border-gray-100 dark:border-slate-700
+           rounded-xl;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           font-semibold rounded-xl transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           active:scale-[0.98];
+  }
+  .btn-sm   { @apply btn text-xs px-3 py-1.5; }
+  .btn-md   { @apply btn text-sm px-4 py-2.5; }
+  .btn-lg   { @apply btn text-sm px-6 py-3; }
+
+  .btn-primary   { @apply btn bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-500/20; }
+  .btn-secondary { @apply btn bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200; }
+  .btn-danger    { @apply btn bg-rose-500 hover:bg-rose-600 text-white; }
+  .btn-ghost     { @apply btn hover:bg-slate-100 dark:hover:bg-slate-700/60 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200; }
+  .btn-success   { @apply btn bg-emerald-500 hover:bg-emerald-600 text-white; }
+  .btn-purple    { @apply btn bg-purple-600 hover:bg-purple-700 text-white shadow-sm shadow-purple-500/20; }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full
+           bg-white dark:bg-slate-800/60
+           border border-gray-200 dark:border-slate-600
+           rounded-xl px-3.5 py-2.5
+           text-sm text-slate-700 dark:text-slate-200
+           placeholder-slate-400 dark:placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500
+           transition-all duration-200;
+  }
+  .input-label {
+    @apply block text-[11px] font-semibold
+           text-slate-500 dark:text-slate-400
+           mb-1.5 uppercase tracking-wide;
+  }
+  .textarea {
+    @apply input min-h-[90px] resize-none leading-relaxed;
+  }
+
+  /* ── Badges ── */
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-success { @apply badge bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400; }
+  .badge-danger  { @apply badge bg-rose-100    dark:bg-rose-500/15    text-rose-700    dark:text-rose-400;    }
+  .badge-warning { @apply badge bg-amber-100   dark:bg-amber-500/15   text-amber-700   dark:text-amber-400;   }
+  .badge-info    { @apply badge bg-blue-100    dark:bg-blue-500/15    text-blue-700    dark:text-blue-400;     }
+  .badge-purple  { @apply badge bg-purple-100  dark:bg-purple-500/15  text-purple-700  dark:text-purple-400;   }
+  .badge-slate   { @apply badge bg-slate-100   dark:bg-slate-700      text-slate-600   dark:text-slate-300;    }
+
+  /* ── Progress bar ── */
+  .progress-track { @apply h-1.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden; }
+  .progress-fill  { @apply h-full rounded-full transition-all duration-700; }
+
+  /* ── Page title ── */
+  .page-title    { @apply text-xl font-bold text-slate-800 dark:text-slate-100; }
+  .page-subtitle { @apply text-sm text-slate-500 dark:text-slate-400; }
+  .section-title { @apply text-sm font-bold text-slate-700 dark:text-slate-200; }
+
+  /* ── Table ── */
+  .table-base { @apply w-full text-sm; }
+  .table-base th {
+    @apply text-left text-[11px] font-semibold uppercase tracking-wider
+           text-slate-500 dark:text-slate-400
+           pb-3 border-b border-gray-100 dark:border-slate-700;
+  }
+  .table-base td {
+    @apply py-3 border-b border-gray-50 dark:border-slate-800/60
+           text-slate-600 dark:text-slate-300;
+  }
+  .table-base tbody tr {
+    @apply hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors duration-100;
+  }
+
+  /* ── Tabs ── */
+  .tab-bar {
+    @apply flex items-center gap-1 bg-slate-100 dark:bg-slate-800/60 p-1 rounded-xl w-fit;
+  }
+  .tab-item {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+  .tab-active {
+    @apply tab-item bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-sm;
+  }
+  .tab-inactive {
+    @apply tab-item text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200;
+  }
+
+  /* ── Modal ── */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm z-50
+           flex items-center justify-center p-4;
+  }
+  .modal-box {
+    @apply bg-white dark:bg-[#1c2230]
+           border border-gray-100 dark:border-slate-700
+           rounded-2xl shadow-2xl w-full max-w-md
+           animate-slide-in;
+  }
+  .modal-header {
+    @apply flex items-center justify-between p-5
+           border-b border-gray-100 dark:border-slate-700;
+  }
+  .modal-body   { @apply p-5 space-y-4; }
+  .modal-footer {
+    @apply flex gap-3 px-5 pb-5;
+  }
+
+  /* ── Risk indicator ── */
+  .risk-dot-high   { @apply w-2 h-2 rounded-full bg-rose-500 flex-shrink-0; }
+  .risk-dot-medium { @apply w-2 h-2 rounded-full bg-amber-400 flex-shrink-0; }
+  .risk-dot-low    { @apply w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0; }
+
+  /* ── Icon button ── */
+  .icon-btn {
+    @apply w-9 h-9 rounded-xl flex items-center justify-center
+           text-slate-500 dark:text-slate-400
+           hover:bg-slate-100 dark:hover:bg-slate-700
+           hover:text-slate-700 dark:hover:text-slate-200
+           transition-all duration-200;
+  }
+
+  /* ── AI Suggestion card ── */
+  .ai-suggestion-card {
+    @apply relative rounded-xl border-2 border-purple-200 dark:border-purple-700/50
+           bg-purple-50/50 dark:bg-purple-900/10
+           p-4 cursor-grab active:cursor-grabbing
+           hover:border-purple-400 dark:hover:border-purple-500
+           hover:shadow-md hover:shadow-purple-500/10
+           transition-all duration-200;
+  }
+  .ai-suggestion-card.drag-over {
+    @apply border-blue-400 dark:border-blue-500 bg-blue-50 dark:bg-blue-900/20;
+  }
+
+  /* ── Chat ── */
+  .chat-bubble-own {
+    @apply bg-blue-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed;
+  }
+  .chat-bubble-other {
+    @apply bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200
+           border border-gray-100 dark:border-slate-600
+           rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm leading-relaxed;
+  }
+
+  /* ── Login ── */
+  .geo-bg {
+    background-color: #12172b;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.10) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cpolygon points='0,0 200,100 100,300' fill='rgba(255,255,255,0.015)'/%3E%3Cpolygon points='200,0 500,150 300,400 0,200' fill='rgba(255,255,255,0.02)'/%3E%3Cpolygon points='600,0 800,200 700,500 400,300' fill='rgba(255,255,255,0.015)'/%3E%3Cpolygon points='100,400 400,500 200,600' fill='rgba(255,255,255,0.01)'/%3E%3Cpolygon points='500,300 800,400 700,600 300,550' fill='rgba(255,255,255,0.02)'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+}
+
+@layer utilities {
+  .gradient-blue { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+  .gradient-purple { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+  .gradient-emerald { background: linear-gradient(135deg, #059669, #0891b2); }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Drag-over state */
+  .drop-zone-active {
+    @apply border-blue-400 dark:border-blue-500 bg-blue-50 dark:bg-blue-900/20 border-dashed;
+  }
+}
