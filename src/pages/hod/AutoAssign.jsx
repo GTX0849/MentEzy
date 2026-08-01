@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Wand2, Check, ArrowRight, Users, UserCheck, Shuffle } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Wand2, Check, ArrowRight, Users, UserCheck, Shuffle, GripVertical } from 'lucide-react';
 import AppLayout from '../../components/layout/AppLayout';
 import { allStudents, allFacultyMentors } from '../../data/mockData';
 
@@ -11,6 +11,51 @@ export default function AutoAssign() {
   const [facultyStats, setFacultyStats] = useState(allFacultyMentors);
   const [autoRunning, setAutoRunning] = useState(false);
   const [autoComplete, setAutoComplete] = useState(false);
+
+  // Drag-and-Drop state
+  const dragItem = useRef(null);
+  const [dragTargetId, setDragTargetId] = useState(null);
+
+  const handleDragStart = (e, studentId) => {
+    dragItem.current = studentId;
+  };
+
+  const handleDragOver = (e, mentorId) => {
+    e.preventDefault();
+    if (dragTargetId !== mentorId) {
+      setDragTargetId(mentorId);
+    }
+  };
+
+  const handleDragLeave = (e, mentorId) => {
+    e.preventDefault();
+    if (dragTargetId === mentorId) {
+      setDragTargetId(null);
+    }
+  };
+
+  const handleDrop = (e, mentorId) => {
+    e.preventDefault();
+    setDragTargetId(null);
+    const studentId = dragItem.current;
+    
+    if (!studentId) return;
+
+    setFacultyStats(prev => prev.map(f => {
+      if (f.id === mentorId) {
+        return { ...f, assigned: f.assigned + 1, available: f.available - 1 };
+      }
+      return f;
+    }));
+    
+    setAssigned(prev => [...prev, studentId]);
+    
+    // If they were selected via checkbox, remove them
+    if (selectedStudents.includes(studentId)) {
+      setSelectedStudents(prev => prev.filter(id => id !== studentId));
+    }
+    dragItem.current = null;
+  };
 
   const toggleStudent = id => {
     setSelectedStudents(prev =>
@@ -125,12 +170,15 @@ export default function AutoAssign() {
               ) : remainingUnassigned.map(s => (
                 <label
                   key={s.id}
-                  className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all duration-150 ${
+                  draggable="true"
+                  onDragStart={(e) => handleDragStart(e, s.id)}
+                  className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer hover:cursor-grab active:cursor-grabbing transition-all duration-150 ${
                     selectedStudents.includes(s.id)
                       ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
                       : 'border-slate-100 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
+                  <GripVertical size={14} className="text-slate-300 flex-shrink-0 cursor-grab active:cursor-grabbing" />
                   <input
                     type="checkbox"
                     checked={selectedStudents.includes(s.id)}
@@ -177,12 +225,24 @@ export default function AutoAssign() {
               {facultyStats.map(f => (
                 <label
                   key={f.id}
-                  className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all duration-150 ${
-                    selectedFaculty === f.id
+                  onDragOver={(e) => handleDragOver(e, f.id)}
+                  onDragLeave={(e) => handleDragLeave(e, f.id)}
+                  onDrop={(e) => handleDrop(e, f.id)}
+                  className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all duration-150 relative overflow-hidden ${
+                    dragTargetId === f.id
+                      ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/30 ring-2 ring-purple-500/50 scale-[1.02]'
+                      : selectedFaculty === f.id
                       ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
                       : 'border-slate-100 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
+                  {dragTargetId === f.id && (
+                    <div className="absolute inset-0 bg-purple-500/10 dark:bg-purple-500/20 flex items-center justify-center pointer-events-none z-10">
+                      <span className="text-purple-600 dark:text-purple-300 font-bold text-xs px-3 py-1 bg-white/80 dark:bg-slate-900/80 rounded-full shadow-sm">
+                        Drop to Assign
+                      </span>
+                    </div>
+                  )}
                   <input
                     type="radio"
                     name="faculty"

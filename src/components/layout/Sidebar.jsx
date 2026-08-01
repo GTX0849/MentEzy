@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, User, MessageSquare, Users, Calendar,
   ClipboardList, Brain, Shield, BarChart3, Building2, Settings2,
-  BookOpen, ChevronLeft, ChevronRight, LogOut, ClipboardCheck
+  BookOpen, ChevronLeft, ChevronRight, LogOut, ClipboardCheck, Shuffle
 } from 'lucide-react';
 import { useAuth, ROLES } from '../../contexts/AuthContext';
 import { useState } from 'react';
@@ -25,7 +25,9 @@ const navConfig = {
   ],
   [ROLES.HOD]: [
     { icon: LayoutDashboard, label: 'Department',  to: '/hod/dashboard' },
-    { icon: Users,           label: 'Auto-Assign', to: '/hod/assign' },
+    { icon: User,            label: 'Mentors',     to: '/hod/mentors' },
+    { icon: Users,           label: 'Mentees',     to: '/hod/mentees' },
+    { icon: Shuffle,         label: 'Auto-Assign', to: '/hod/assign' },
     { icon: BarChart3,       label: 'Reports',     to: '/hod/reports' },
   ],
   [ROLES.ADMIN]: [

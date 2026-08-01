@@ -1,10 +1,27 @@
 import { useState } from 'react';
-import { Users, AlertTriangle, TrendingUp, Filter, Search, Eye, ChevronDown } from 'lucide-react';
+import { Users, AlertTriangle, TrendingUp, Filter, Search, Eye, ChevronDown, X, User, ArrowRight } from 'lucide-react';
 import AppLayout from '../../components/layout/AppLayout';
 import { StatCard, SectionHeader, RiskBadge, StatusDot } from '../../components/ui/SharedUI';
 import { allStudents, allFacultyMentors } from '../../data/mockData';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { LineChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+
+
+function Modal({ open, onClose, title, children }) {
+  if (!open) return null;
+  return (
+    <div className="modal-backdrop" onClick={e => e.target === e.currentTarget && onClose()}>
+      <div className="modal-box !max-w-3xl">
+        <div className="modal-header">
+          <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">{title}</h3>
+          <button onClick={onClose} className="icon-btn"><X size={16} /></button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function HODDashboard() {
   const { user } = useAuth();
@@ -13,6 +30,9 @@ export default function HODDashboard() {
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  
+  // Modal state for Mentor Details
+  const [selectedMentor, setSelectedMentor] = useState(null);
 
   const highRisk = allStudents.filter(s => s.riskStatus === 'high').length;
   const unassigned = allStudents.filter(s => !s.mentor).length;
@@ -29,7 +49,7 @@ export default function HODDashboard() {
 
   return (
     <AppLayout showSemester>
-      <div className="space-y-6">
+      <div className="space-y-8">
         {/* Header */}
         <div className="card p-5 bg-gradient-to-r from-amber-500 to-orange-600 border-0 text-white">
           <h1 className="text-xl font-bold">Welcome back, {user?.name || 'HOD'}!</h1>
@@ -42,6 +62,67 @@ export default function HODDashboard() {
           <StatCard icon={AlertTriangle} iconClass="text-rose-500" label="Attrition Risk" value={highRisk} sub="Immediate attention needed" />
           <StatCard icon={Users} iconClass="text-amber-500" label="Unassigned" value={unassigned} sub="No mentor yet" />
           <StatCard icon={TrendingUp} iconClass="text-emerald-500" label="Avg Attendance" value={`${(allStudents.reduce((a, s) => a + s.attendance, 0) / allStudents.length).toFixed(1)}%`} sub="Department average" />
+        </div>
+
+        {/* Mentor Cards Section */}
+        <div>
+          <SectionHeader title="Faculty Engagement" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {allFacultyMentors.slice(0,8).map(mentor => {
+              const assignedMenteesCount = allStudents.filter(s => s.mentor === mentor.name).length;
+              const trendData = [
+                { week: 'W1', workload: Math.round(2 + Math.random() * 6) },
+                { week: 'W2', workload: Math.round(2 + Math.random() * 6) },
+                { week: 'W3', workload: Math.round(2 + Math.random() * 6) },
+                { week: 'W4', workload: Math.round(2 + Math.random() * 6) }
+              ];
+              
+              return (
+                <div key={mentor.id} onClick={() => setSelectedMentor(mentor)} className="card p-5 hover:border-blue-200 dark:hover:border-blue-800 transition-all cursor-pointer group">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">{mentor.name}</h3>
+                      <p className="text-xs text-slate-500 font-medium truncate w-40">{mentor.dept}</p>
+                    </div>
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 text-[11px] font-bold">
+                      {mentor.name.split(' ').map(n => n[0]).join('').replace(/[^A-Za-z]/g, '').slice(0, 2)}
+                    </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <div className="flex justify-between items-center mb-3">
+                      <span className="text-xs font-semibold text-slate-500">Mentees Assigned</span>
+                      <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{assignedMenteesCount} / {mentor.max}</span>
+                    </div>
+                    <div className="h-24 opacity-90 group-hover:opacity-100 transition-opacity bg-slate-50 dark:bg-[#151b2b] rounded-lg p-2 border border-slate-100 dark:border-slate-800">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={trendData} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+                          <XAxis dataKey="week" hide={false} tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
+                          <YAxis hide={true} />
+                          <Tooltip 
+                            contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px', fontSize: '12px', color: '#f8fafc', padding: '4px 8px' }}
+                            itemStyle={{ color: '#3b82f6' }}
+                            formatter={(value) => [`${value} hrs`, 'Workload']}
+                            labelStyle={{ display: 'none' }}
+                          />
+                          <Line type="monotone" dataKey="workload" stroke="#3b82f6" strokeWidth={3} dot={{ r: 3, fill: '#3b82f6' }} activeDot={{ r: 5 }} />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-4 flex justify-end">
+            <button 
+              onClick={() => navigate('/hod/mentors')}
+              className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1.5 transition-colors"
+            >
+              Show all mentors
+              <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
 
         {/* Filter Bar */}
@@ -192,6 +273,40 @@ export default function HODDashboard() {
           )}
         </div>
       </div>
+
+      {/* Mentor Detail Modal */}
+      <Modal open={!!selectedMentor} onClose={() => setSelectedMentor(null)} title={`Mentees assigned to ${selectedMentor?.name}`}>
+        <div className="modal-body p-0">
+          <div className="overflow-x-auto">
+            <table className="table-base w-full">
+              <thead>
+                <tr>
+                  <th className="pl-5">Student Name</th>
+                  <th>Program</th>
+                  <th>Risk</th>
+                  <th>Attendance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {selectedMentor && allStudents.filter(s => s.mentor === selectedMentor.name).map(student => (
+                  <tr key={student.id}>
+                    <td className="pl-5 font-semibold text-slate-800 dark:text-slate-200">{student.name}</td>
+                    <td className="text-slate-500">{student.program}</td>
+                    <td><RiskBadge status={student.riskStatus} /></td>
+                    <td className="font-medium text-slate-700 dark:text-slate-300">{student.attendance}%</td>
+                  </tr>
+                ))}
+                {selectedMentor && allStudents.filter(s => s.mentor === selectedMentor.name).length === 0 && (
+                  <tr>
+                    <td colSpan="4" className="text-center py-8 text-slate-500">No students currently assigned to this mentor.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Modal>
+
     </AppLayout>
   );
 }

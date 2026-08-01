@@ -61,12 +61,24 @@ function MeetingCard({ meeting, onAccept, onDecline, onViewDetails }) {
       </div>
 
       {/* Completion notes */}
-      {menteeStatus === 'completed' && meeting.completionNotes && (
-        <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-3.5 mb-3 border border-gray-100 dark:border-slate-700">
-          <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-1 flex items-center gap-1.5">
-            <FileText size={10} /> Mentor Notes
-          </p>
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">"{meeting.completionNotes}"</p>
+      {menteeStatus === 'completed' && (
+        <div className="space-y-3 mb-3">
+          {meeting.menteeNotes && (
+            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-3.5 border border-blue-100 dark:border-blue-800/30">
+              <p className="text-[10px] font-semibold text-blue-500 uppercase tracking-wide mb-1 flex items-center gap-1.5">
+                <FileText size={10} /> Note for You
+              </p>
+              <p className="text-xs text-blue-700 dark:text-blue-300 leading-relaxed italic">"{meeting.menteeNotes}"</p>
+            </div>
+          )}
+          {meeting.completionNotes && (
+            <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-3.5 border border-gray-100 dark:border-slate-700">
+              <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-1 flex items-center gap-1.5">
+                <FileText size={10} /> Meeting Summary
+              </p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">"{meeting.completionNotes}"</p>
+            </div>
+          )}
         </div>
       )}
 

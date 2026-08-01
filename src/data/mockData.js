@@ -591,11 +591,22 @@ export const allFacultyMentors = [
   { id: 'FAC002', name: 'Prof. A. Rajan', dept: 'Computer Science', institution: 'Tech University - East Campus', assigned: 8, max: 20, available: 12 },
   { id: 'FAC003', name: 'Dr. Kavitha M', dept: 'Computer Science', institution: 'Tech University - North Campus', assigned: 2, max: 20, available: 18 },
   { id: 'FAC004', name: 'Prof. Suresh Babu', dept: 'Computer Science', institution: 'Tech University - South Campus', assigned: 0, max: 20, available: 20 },
-
   { id: 'FAC005', name: 'Dr. Alan Turing', dept: 'Data Science', institution: 'Tech University - East Campus', assigned: 5, max: 20, available: 15 },
   { id: 'FAC006', name: 'Dr. Grace Hopper', dept: 'Data Science', institution: 'Tech University - North Campus', assigned: 3, max: 20, available: 17 },
   { id: 'FAC007', name: 'Prof. Philip Kotler', dept: 'Management', institution: 'Tech University - South Campus', assigned: 8, max: 20, available: 12 },
   { id: 'FAC008', name: 'Dr. Peter Drucker', dept: 'Management', institution: 'Tech University - East Campus', assigned: 4, max: 20, available: 16 },
+  { id: 'FAC009', name: 'Dr. Ramesh Kumar', dept: 'Computer Science', institution: 'Tech University - North Campus', assigned: 5, max: 20, available: 15 },
+  { id: 'FAC010', name: 'Prof. Sunita Rao', dept: 'Computer Science', institution: 'Tech University - South Campus', assigned: 7, max: 20, available: 13 },
+  { id: 'FAC011', name: 'Dr. Anand Verma', dept: 'Computer Science', institution: 'Tech University - East Campus', assigned: 4, max: 20, available: 16 },
+  { id: 'FAC012', name: 'Dr. Rajesh Khanna', dept: 'Data Science', institution: 'Tech University - North Campus', assigned: 6, max: 20, available: 14 },
+  { id: 'FAC013', name: 'Prof. Meena Iyer', dept: 'Data Science', institution: 'Tech University - South Campus', assigned: 9, max: 20, available: 11 },
+  { id: 'FAC014', name: 'Dr. Vikram Singh', dept: 'Data Science', institution: 'Tech University - East Campus', assigned: 2, max: 20, available: 18 },
+  { id: 'FAC015', name: 'Prof. Anil Desai', dept: 'Management', institution: 'Tech University - North Campus', assigned: 5, max: 20, available: 15 },
+  { id: 'FAC016', name: 'Dr. Neha Sharma', dept: 'Management', institution: 'Tech University - South Campus', assigned: 3, max: 20, available: 17 },
+  { id: 'FAC017', name: 'Dr. Suresh Pillai', dept: 'Computer Science', institution: 'Tech University - North Campus', assigned: 8, max: 20, available: 12 },
+  { id: 'FAC018', name: 'Prof. Lakshmi N', dept: 'Data Science', institution: 'Tech University - East Campus', assigned: 4, max: 20, available: 16 },
+  { id: 'FAC019', name: 'Dr. Arun Jaitley', dept: 'Management', institution: 'Tech University - North Campus', assigned: 7, max: 20, available: 13 },
+  { id: 'FAC020', name: 'Prof. Karthik S', dept: 'Computer Science', institution: 'Tech University - South Campus', assigned: 1, max: 20, available: 19 },
 ];
 
 // ---- ADMIN DATA ----

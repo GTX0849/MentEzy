@@ -24,6 +24,8 @@ import SessionExecution from './pages/mentor/SessionExecution';
 
 // HOD
 import HODDashboard from './pages/hod/HODDashboard';
+import HodMentors from './pages/hod/HodMentors';
+import HodMentees from './pages/hod/HodMentees';
 import AutoAssign from './pages/hod/AutoAssign';
 import HODOverride from './pages/hod/HODOverride';
 
@@ -63,6 +65,8 @@ function RoleRouter() {
 
       {/* HOD */}
       <Route path="/hod/dashboard" element={<HODDashboard />} />
+      <Route path="/hod/mentors" element={<HodMentors />} />
+      <Route path="/hod/mentees" element={<HodMentees />} />
       <Route path="/hod/assign" element={<AutoAssign />} />
       <Route path="/hod/override" element={<HODOverride />} />
       <Route path="/hod/reports" element={<AdminReports />} />
